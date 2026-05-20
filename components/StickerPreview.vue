@@ -93,15 +93,15 @@ const handlePrint = () => {
   left: 0;
   width: 100%;
   height: 100%;
-  object-fit: contain;
+  object-fit: fill;
 }
 
 .overlay {
   position: absolute;
-  left: 50%;
-  right: 25%;
+  left: 53%;
+  right: 15%;
   top: 20%;
-  bottom: 20%;
+  bottom: 25%;
   display: flex;
   flex-direction: column;
   align-items: center;
