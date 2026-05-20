@@ -1,9 +1,9 @@
 @echo off
-title Parejas Event - Un Ascenso con Proposito
+title Divergente - Check-in Jovenes
 cd /d "%~dp0"
 
 echo ============================================
-echo   Un Ascenso con Proposito - Parejas Event
+echo   Divergente - Check-in Jovenes
 echo ============================================
 echo.
 

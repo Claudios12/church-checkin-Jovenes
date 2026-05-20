@@ -1,75 +1,96 @@
-export interface CoupleData {
-  manName: string
-  manLastName: string
-  womanName: string
-  womanLastName: string
+export interface AttendeeData {
+  firstName: string
+  lastName: string
+  group: string
 }
 
 export const usePrint = () => {
-  const printCoupleStickers = (couple: CoupleData) => {
-    const coupleLine = `${couple.manName.toUpperCase()} ${couple.manLastName.toUpperCase()} Y ${couple.womanName.toUpperCase()} ${couple.womanLastName.toUpperCase()}`
+  const printSticker = (attendee: AttendeeData) => {
+    const nameLine = `${attendee.firstName.toUpperCase()} ${attendee.lastName.toUpperCase()}`
 
     const stickerHTML = `
-      <div class="couple-sticker">
-        <img src="/Bg_Sticker_Parejas.jpg" class="couple-sticker-bg" alt="" />
-        <div class="couple-name-overlay">
-          <span class="couple-names">${coupleLine}</span>
+      <div class="sticker">
+        <img class="sticker-bg" src="/etiqueta-deeper-divergente.png" />
+        <div class="overlay">
+          <p class="teen-name">${nameLine}</p>
+          <p class="grupo-label">GRUPO</p>
+          <p class="grupo-number">${attendee.group.toUpperCase()}</p>
         </div>
       </div>
     `
 
-    const coupleCSS = `
+    const stickerCSS = `
       * { margin: 0; padding: 0; box-sizing: border-box; }
       body { font-family: Arial, sans-serif; background: white; }
-      .couple-sticker {
-        position: relative;
+      .sticker {
         width: 101.6mm;
         height: 50.8mm;
-        page-break-after: always;
-        page-break-inside: avoid;
+        position: relative;
+        background: #fff;
         overflow: hidden;
+        break-inside: avoid;
       }
-      .couple-sticker:last-child { page-break-after: avoid; }
-      .couple-sticker-bg {
+      .sticker-bg {
+        position: absolute;
+        top: 0;
+        left: 0;
         width: 100%;
         height: 100%;
-        object-fit: fill;
-        display: block;
+        object-fit: contain;
       }
-      .couple-name-overlay {
+      .overlay {
         position: absolute;
-        top: 52%;
-        left: 5%;
-        width: 90%;
-        transform: translateY(-50%);
+        left: 50%;
+        right: 25%;
+        top: 20%;
+        bottom: 20%;
         display: flex;
+        flex-direction: column;
         align-items: center;
-        justify-content: center;
-        height: 17%;
-      }
-      .couple-names {
-        font-size: 9pt;
-        font-weight: bold;
-        color: #000;
+        justify-content: flex-start;
         text-align: center;
+        overflow: hidden;
+        transform: rotate(-90deg);
+      }
+      .teen-name {
+        font-size: 10pt;
+        font-weight: bold;
+        color: #111;
         text-transform: uppercase;
-        line-height: 1.2;
+        line-height: 1.1;
+        word-break: break-word;
+        overflow-wrap: break-word;
+        max-width: 100%;
+      }
+      .grupo-label {
+        font-size: 7pt;
+        font-weight: bold;
+        color: #444;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        margin-top: auto;
+      }
+      .grupo-number {
+        font-size: 20pt;
+        font-weight: bold;
+        color: #111;
+        line-height: 1;
       }
     `
 
     const printContainer = document.createElement('div')
-    printContainer.id = 'couple-sticker-print-container'
-    printContainer.innerHTML = stickerHTML + stickerHTML
+    printContainer.id = 'sticker-print-container'
+    printContainer.innerHTML = stickerHTML
 
     const printStyle = document.createElement('style')
-    printStyle.id = 'couple-sticker-print-styles'
+    printStyle.id = 'sticker-print-styles'
     printStyle.textContent = `
       @page { size: 101.6mm 152.4mm; margin: 0; }
-      #couple-sticker-print-container { display: none; }
+      #sticker-print-container { display: none; }
       @media print {
-        body > *:not(#couple-sticker-print-container) { display: none !important; }
-        #couple-sticker-print-container { display: block !important; }
-        ${coupleCSS}
+        body > *:not(#sticker-print-container) { display: none !important; }
+        #sticker-print-container { display: block !important; }
+        ${stickerCSS}
       }
     `
 
@@ -85,7 +106,5 @@ export const usePrint = () => {
     setTimeout(() => window.print(), 100)
   }
 
-  return {
-    printCoupleStickers,
-  }
+  return { printSticker }
 }

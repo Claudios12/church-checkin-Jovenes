@@ -1,35 +1,27 @@
 <template>
   <div class="min-h-screen bg-black py-8 px-4">
-    <!-- Header -->
     <header class="text-center mb-8">
-      <img
-        src="/Logo_LibresParaAmar.png"
-        alt="Libres para Amar"
-        class="mx-auto h-24 mb-4"
-        @error="($event.target as HTMLImageElement).style.display = 'none'"
-      />
-      <h1 class="text-3xl font-bold text-white uppercase tracking-wide">
-        Un Ascenso con Propósito
+      <h1 class="text-4xl font-bold text-white uppercase tracking-wide">
+        Divergente
       </h1>
-      <p class="text-lg text-gray-400 mt-1">Marzo 28, 2026 &nbsp;·&nbsp; Punto de Partida</p>
+      <p class="text-lg text-gray-300 mt-1 italic">"No somos como el mundo"</p>
+      <p class="text-sm text-gray-500 mt-1">23 de Mayo</p>
     </header>
 
-    <!-- Main Content -->
     <main>
-      <CoupleCheckInForm
+      <CheckInForm
         v-if="!showPreview"
         ref="formRef"
         @submit="handleSubmit"
       />
 
-      <CoupleStickerPreview
+      <StickerPreview
         v-else
-        :couple-data="coupleData!"
+        :attendee-data="attendeeData!"
         @reset="handleReset"
       />
     </main>
 
-    <!-- Footer -->
     <footer class="text-center mt-12 text-gray-600">
       <p class="text-xs opacity-40">Hecho por Christian Donado &amp; Cima Iglesia</p>
     </footer>
@@ -37,27 +29,27 @@
 </template>
 
 <script setup lang="ts">
-import type { CoupleData } from '~/composables/usePrint'
+import type { AttendeeData } from '~/composables/usePrint'
 
 const showPreview = ref(false)
-const coupleData = ref<CoupleData | null>(null)
+const attendeeData = ref<AttendeeData | null>(null)
 const formRef = ref<any>(null)
 
-const handleSubmit = (data: CoupleData) => {
-  coupleData.value = data
+const handleSubmit = (data: AttendeeData) => {
+  attendeeData.value = data
   showPreview.value = true
 }
 
 const handleReset = () => {
   showPreview.value = false
-  coupleData.value = null
+  attendeeData.value = null
   if (formRef.value) {
     formRef.value.resetForm()
   }
 }
 
 useHead({
-  title: 'Un Ascenso con Propósito – Evento de Parejas',
+  title: 'Divergente – Check-in Jóvenes',
 })
 </script>
 

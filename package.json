@@ -1,7 +1,7 @@
 {
-  "name": "church-checkin-parejas",
+  "name": "church-checkin-jovenes",
   "version": "1.0.0",
-  "description": "Couples event check-in and sticker printing",
+  "description": "Youth event check-in and sticker printing",
   "private": true,
   "type": "module",
   "scripts": {
